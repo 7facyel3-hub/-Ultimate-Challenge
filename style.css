@@ -1,0 +1,265 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+}
+
+.topbar {
+  background: #192442;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  color: #a78bfa;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.game-card {
+  background: linear-gradient(145deg, #28365e, #17213b);
+  color: white;
+  border: 1px solid #52618c;
+  border-radius: 18px;
+  padding: 25px 12px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+}
+
+.game-card p {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  background: #7955e8;
+  color: white;
+  font-weight: bold;
+  margin: 5px;
+}
+
+button:hover {
+  background: #9b7afa;
+}
+
+.game-panel {
+  background: #192442;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.runner-world,
+.race-world {
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.runner-world {
+  background: linear-gradient(#77c9f5 65%, #75b95c 65%);
+}
+
+.sun {
+  position: absolute;
+  top: 20px;
+  left: 10%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffe78c;
+}
+
+.runner-ground {
+  position: absolute;
+  bottom: 0;
+  height: 22%;
+  width: 100%;
+  background: #75b95c;
+}
+
+.runner-player {
+  position: absolute;
+  bottom: 20%;
+  left: 13%;
+  font-size: 45px;
+}
+
+.runner-player.jump {
+  bottom: 55%;
+}
+
+.runner-obstacle,
+.runner-coin {
+  position: absolute;
+  bottom: 20%;
+  font-size: 35px;
+  right: -50px;
+}
+
+.runner-coin {
+  bottom: 48%;
+}
+
+.race-world {
+  background: linear-gradient(
+    90deg,
+    #32704f 0 23%,
+    #343b4d 23% 77%,
+    #32704f 77%
+  );
+  border: 5px solid #52618c;
+}
+
+.road-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: repeating-linear-gradient(
+    to bottom,
+    white 0 30px,
+    transparent 30px 60px
+  );
+}
+
+.line-one {
+  left: 40%;
+}
+
+.line-two {
+  left: 60%;
+}
+
+.race-car,
+.traffic-car {
+  position: absolute;
+  font-size: 40px;
+  left: calc(50% - 20px);
+}
+
+.race-car {
+  bottom: 15px;
+}
+
+.traffic-car {
+  top: -60px;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: #10172bdd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-card {
+  background: #263657;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer-button {
+  background: #35476b;
+}
+
+.answer-button.correct {
+  background: #14865c;
+}
+
+.answer-button.wrong {
+  background: #a83250;
+}
+
+.timer-track {
+  background: #35415f;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#timer-fill {
+  width: 100%;
+  height: 100%;
+  background: #22d3ee;
+}
+
+.result-panel {
+  background: #192442;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    padding: 18px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+  }
+}
