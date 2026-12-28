@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152b">
+  <title>Ultimate Challenge 🎮</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>🎮 Ultimate Challenge</h1>
+      <p>أفضل التحديات في لعبة واحدة!</p>
+      <strong>⭐ أفضل نتيجة: <span id="best-score">0</span></strong>
+    </header>
+
+    <section id="home-screen" class="screen active">
+      <h2>اختر التحدّي 🏆</h2>
+      <div class="game-grid">
+        <button class="game-card" data-game="runner">
+          🏃<h3>تحدّي الجري</h3>
+          <p>اقفز واجمع النجوم!</p>
+        </button>
+        <button class="game-card" data-game="racing">
+          🏎️<h3>سباق السيارات</h3>
+          <p>تفادَ السيارات!</p>
+        </button>
+        <button class="game-card" data-game="quiz">
+          🧠<h3>اختبار الذكاء</h3>
+          <p>اختبر معلوماتك!</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <button id="home-button">↩ القائمة الرئيسية</button>
+      <h2 id="game-title"></h2>
+      <p>النقاط: <strong id="score">0</strong></p>
+
+      <div id="runner-panel" class="game-panel hidden">
+        <div id="runner-world" class="runner-world">
+          <div class="sun"></div>
+          <div class="runner-ground"></div>
+          <div id="runner-player" class="runner-player">🏃</div>
+          <div id="runner-obstacle" class="runner-obstacle">🪵</div>
+          <div id="runner-coin" class="runner-coin">⭐</div>
+          <div id="runner-overlay" class="game-overlay">
+            <h3>جاهز للجري؟</h3>
+            <button id="runner-start">ابدأ اللعب</button>
+          </div>
+        </div>
+        <button id="jump-button">⬆ اقفز</button>
+      </div>
+
+      <div id="racing-panel" class="game-panel hidden">
+        <div id="race-world" class="race-world">
+          <div class="road-line line-one"></div>
+          <div class="road-line line-two"></div>
+          <div id="race-player" class="race-car">🏎️</div>
+          <div id="traffic-car" class="traffic-car">🚙</div>
+          <div id="race-overlay" class="game-overlay">
+            <h3>انطلق نحو الفوز!</h3>
+            <button id="race-start">ابدأ السباق</button>
+          </div>
+        </div>
+        <button id="left-button">⬅</button>
+        <button id="right-button">➡</button>
+      </div>
+
+      <div id="quiz-panel" class="game-panel hidden">
+        <p id="question-count">السؤال 1 من 10</p>
+        <p>⏱ <strong id="quiz-time">20</strong> ثانية</p>
+        <div class="timer-track"><div id="timer-fill"></div></div>
+        <div class="question-card">
+          <h3 id="question-text"></h3>
+          <div id="answers" class="answers"></div>
+          <p id="quiz-feedback"></p>
+        </div>
+        <button id="next-question" class="hidden">السؤال التالي ←</button>
+      </div>
+
+      <div id="result-panel" class="result-panel hidden">
+        <h3 id="result-title">🏆 انتهى التحدّي!</h3>
+        <p id="result-message"></p>
+        <button id="retry-button">العب مجدداً</button>
+        <button id="result-home">القائمة الرئيسية</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
